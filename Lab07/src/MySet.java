@@ -4,7 +4,6 @@ import java.util.Collection;
 import java.util.Iterator;
 
 public class MySet<E> implements Set<E>{
-    private static final Object PRESENT=Boolean.TRUE;
     private final HashMap<E,Object> map=new HashMap<>();
     @Override public int size(){
             return map.size();
@@ -16,10 +15,10 @@ public class MySet<E> implements Set<E>{
         return map.containsKey(o);
     }
     @Override public boolean add(E element){
-        return map.put(element,PRESENT)==null;
+        return map.put(element,Boolean.TRUE)==null;
     }
     @Override public boolean remove(Object element){
-        return map.remove(element)==PRESENT;
+        return map.remove(element)==Boolean.TRUE;
     }
     @Override public Iterator<E> iterator(){
         return map.keySet().iterator();
