@@ -4,7 +4,7 @@ import java.util.Set;
 public class Lab07 {
 
     public static void main(String[] args) {
-        Set<Integer> s = new MySet<>();
+        MySet<Integer> s = new MySet<>();
 
         System.out.println("isEmpty: " + s.isEmpty());      // true
         System.out.println("size: " + s.size());            // 0
@@ -46,8 +46,8 @@ public class Lab07 {
         keep.add(1);
         keep.add(3);
         System.out.println("retainAll({1,3}): " + s.retainAll(keep));       // true
-        System.out.println("set: " + s);                    // [1, 3]
         System.out.println("retainAll({1,3}) again: " + s.retainAll(keep)); // false
+        System.out.println("set: "+s.toString());                    // [1, 3]
 
         System.out.println("removeAll({1,3}): " + s.removeAll(keep));       // true
         System.out.println("set: " + s);                    // []
@@ -63,6 +63,7 @@ public class Lab07 {
         words.add("apple");
         words.add("banana");
         words.add("apple");
-        System.out.println("words: " + words + " size=" + words.size()); // size=2
+        System.out.println("words: "+words.toString()+" size="+words.size());
+
     }
 }

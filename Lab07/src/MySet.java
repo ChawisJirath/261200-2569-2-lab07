@@ -25,36 +25,39 @@ public class MySet<E> implements Set<E>{
         return map.keySet().iterator();
     }
     @Override public boolean containsAll(Collection<?> c){
-        for(Object o:c){
-            if(!map.containsKey(o)) return false;
-        }
-        return true;
+//        for(Object o:c){
+//            if(!map.containsKey(o)) return false;
+//        }
+//        return true;
+        return map.keySet().containsAll(c);
     }
     @Override public boolean addAll(Collection<? extends E> c){
-        boolean changed=false;
+       boolean changed=false;
         for(E o:c){
             if(this.add(o)) changed=true;
         }
         return changed;
     }
     @Override public boolean removeAll(Collection<?> c){
-        boolean changed=false;
-        for(Object o:c){
-            if(this.remove(o)) changed=true;
-        }
-        return changed;
+//        boolean changed=false;
+//        for(Object o:c){
+//            if(this.remove(o)) changed=true;
+//        }
+//        return changed;
+        return map.keySet().removeAll(c);
     }
     @Override public boolean retainAll(Collection<?> c){
-        boolean changed=false;
-        Iterator<E> it=map.keySet().iterator();
-        while(it.hasNext()){
-            E e=it.next();
-            if(!c.contains(e)){
-                it.remove();
-                changed=true;
-            }
-        }
-        return changed;
+//        boolean changed=false;
+//        Iterator<E> it=map.keySet().iterator();
+//        while(it.hasNext()){
+//            E e=it.next();
+//            if(!c.contains(e)){
+//                it.remove();
+//                changed=true;
+//            }
+//        }
+//        return changed;
+         return map.keySet().retainAll(c);
     }
     @Override public void clear(){
         map.clear();
