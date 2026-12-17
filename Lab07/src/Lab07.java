@@ -55,7 +55,7 @@ public class Lab07 {
 
         s.add(10);
         s.add(20);
-        System.out.println("before clear: " + s);           // [20, 10] (order may vary)
+        System.out.println("before clear: " + s);           // [20, 10]
         s.clear();
         System.out.println("after clear: " + s + " size=" + s.size()); // [] size=0
 
